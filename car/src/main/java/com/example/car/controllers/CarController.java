@@ -10,12 +10,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * Car REST Controller with Kafka integration
+ * Exposes vehicle data endpoints for the microservice
+ * @author CHAKRA Hossam
+ */
 @RestController
 @RequestMapping("api/car")
 public class CarController {
     @Autowired
     private CarService carService;
 
+    /**
+     * Fetch all vehicles from database
+     * @return Complete list of cars with client info
+     */
     @GetMapping
     public List<CarResponse> findAll() {
         return carService.findAll();
